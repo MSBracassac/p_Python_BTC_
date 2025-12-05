@@ -63,5 +63,5 @@ def graphique_courbe () :
 def graphique_violon () : 
 
 # Main Script
-fd = open( 'data_small.csv', 'r')
+fd = open ('data_small.csv', 'r')
 figure, axes = plt.subplots()
