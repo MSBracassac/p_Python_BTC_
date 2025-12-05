@@ -1,7 +1,5 @@
 # fonction graphique courbe
-Graphique_courbe = 
-
-
+def Graphique_courbe () :
   #mice = ["ABX003", "ABX005,", "ABX007"]
   N_mice = 16
 
