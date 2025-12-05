@@ -1,3 +1,20 @@
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+
+
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+'''
+Bibliothèques
+'''
+from matplotlib import pyplot as plt
+import math
+
+
+'''
+Fonctions
+'''
+
 # fonction graphique courbe
 def Graphique_courbe () :
   #mice = ["ABX003", "ABX005,", "ABX007"]
@@ -46,6 +63,5 @@ def Graphique_courbe () :
 
 
 # Main Script
-from matplotlib import pyplot as plt
-import math
+
 figure, axes = plt.subplots()
