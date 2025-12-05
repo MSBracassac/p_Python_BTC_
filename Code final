@@ -16,7 +16,7 @@ Fonctions
 '''
 
 # fonction graphique courbe
-def graphique_courbe () :
+def graphique_courbe (mouse_id, vx , vy) :
   #mice = ["ABX003", "ABX005,", "ABX007"]
   N_mice = 
 
@@ -68,7 +68,7 @@ while line != "" :
   line = line.replace("\n", "")
   data = line.split(";")
   if len(data) == 11 :
-    graphique_courbe ()
+
 
 #get next line
   line = fp.readline()
