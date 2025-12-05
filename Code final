@@ -1,6 +1,6 @@
 # fonction graphique courbe
 Graphique_courbe = 
-  figure, axes = plt.subplots()
+
 
   #mice = ["ABX003", "ABX005,", "ABX007"]
   N_mice = 16
@@ -50,3 +50,4 @@ Graphique_courbe =
 # Main Script
 from matplotlib import pyplot as plt
 import math
+figure, axes = plt.subplots()
