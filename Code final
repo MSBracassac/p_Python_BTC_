@@ -39,8 +39,8 @@ def graphique_courbe () :
                   y.append(vy)
                   #retrieve treatment
                   treatment = data[5]                
-          #get next line
-          line = fp.readline()
+
+222
       clr = "#0000FF"
       if treatment == "ABX" :
           clr = "#FF0000"
@@ -48,7 +48,7 @@ def graphique_courbe () :
       
   figure.legend(loc="right")
   figure.savefig("out.png", dpi=150)
-
+2222
 
 # fonction graphique violon
 def graphique_violon () : 
@@ -70,6 +70,8 @@ while line != "" :
 
 #get next line
   line = fp.readline()
+
+graphique_courbe (mouse_id, vx , vy)
 
 
 
