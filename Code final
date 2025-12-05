@@ -16,9 +16,9 @@ Fonctions
 '''
 
 # fonction graphique courbe
-def Graphique_courbe () :
+def graphique_courbe () :
   #mice = ["ABX003", "ABX005,", "ABX007"]
-  N_mice = 16
+  N_mice = 
 
   #for mouse_id in mice :
   for i in range (1, N_mice+1) :
@@ -60,7 +60,7 @@ def Graphique_courbe () :
 
 
 # fonction graphique violon
-
+def graphique_violon () : 
 
 # Main Script
 
