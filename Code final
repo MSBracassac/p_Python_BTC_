@@ -16,10 +16,7 @@ Fonctions
 '''
 
 # fonction graphique courbe
-def graphique_courbe (mouse_id, vx , vy) :
-  #mice = ["ABX003", "ABX005,", "ABX007"]
-  N_mice = 
-
+def graphique_courbe (vx , vy, N_mice) :
   #for mouse_id in mice :
   for i in range (1, N_mice+1) :
       mouse_id = "00" + str(i)
@@ -28,19 +25,7 @@ def graphique_courbe (mouse_id, vx , vy) :
       treatment = "?"
       x = []
       y = []
-    
-              #process to retrieve mouse data
-              if data[4] == mouse_id :
-                  vx = int(data[7])
-                  vy = math.log10(float(data[8]))
-                  print(line)
-                  #add x and y
-                  x.append(vx)
-                  y.append(vy)
-                  #retrieve treatment
-                  treatment = data[5]                
-
-222
+              
       clr = "#0000FF"
       if treatment == "ABX" :
           clr = "#FF0000"
@@ -48,7 +33,6 @@ def graphique_courbe (mouse_id, vx , vy) :
       
   figure.legend(loc="right")
   figure.savefig("out.png", dpi=150)
-2222
 
 # fonction graphique violon
 def graphique_violon () : 
@@ -59,6 +43,8 @@ Main Script
 
 fp = open ('data_small.csv', 'r')
 
+N_mice = 
+
 #remove first line
 line = fp.readline()
 
@@ -68,12 +54,22 @@ while line != "" :
   line = line.replace("\n", "")
   data = line.split(";")
   if len(data) == 11 :
+    #process to retrieve mouse data
+    if data[4] == mouse_id :
+      vx = int(data[7])
+      vy = math.log10(float(data[8]))
+      print(line)
+      #add x and y
+      x.append(vx)
+      y.append(vy)
+      #retrieve treatment
+      treatment = data[5]  
 
 
 #get next line
   line = fp.readline()
 
-graphique_courbe (mouse_id, vx , vy)
+graphique_courbe (vx , vy, N_mice)
 
 
 
