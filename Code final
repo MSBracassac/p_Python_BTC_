@@ -9,7 +9,7 @@ Bibliothèques
 '''
 from matplotlib import pyplot as plt
 import math
-
+figure, axes = plt.subplots()
 
 '''
 Fonctions
@@ -60,7 +60,6 @@ def graphique_courbe () :
 def graphique_violon () : 
 
 # Main Script
-figure, axes = plt.subplots()
 
 fp = open ('data_small.csv', 'r')
 
