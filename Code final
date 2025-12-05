@@ -53,7 +53,9 @@ def graphique_courbe () :
 # fonction graphique violon
 def graphique_violon () : 
 
-# Main Script
+'''
+Main Script
+'''
 
 fp = open ('data_small.csv', 'r')
 
