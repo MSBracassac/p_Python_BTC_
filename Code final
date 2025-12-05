@@ -28,7 +28,6 @@ def graphique_courbe () :
       treatment = "?"
       x = []
       y = []
-      fp = open("data_large.csv")
       #remove first line
       line = fp.readline()
       #get read of 1st data line
@@ -49,7 +48,6 @@ def graphique_courbe () :
                   treatment = data[5]                
           #get next line
           line = fp.readline()
-      fp.close()
       clr = "#0000FF"
       if treatment == "ABX" :
           clr = "#FF0000"
@@ -63,11 +61,11 @@ def graphique_courbe () :
 def graphique_violon () : 
 
 # Main Script
-fd = open ('data_small.csv', 'r')
+fp = open ('data_small.csv', 'r')
 figure, axes = plt.subplots()
 
 
 
 
 
-fd.close()
+fp.close()
