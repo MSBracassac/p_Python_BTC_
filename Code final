@@ -68,6 +68,9 @@ while line != "" :
   if len(data) == 11 :
     graphique_courbe 
 
+#get next line
+  line = fp.readline()
+
 
 
 
