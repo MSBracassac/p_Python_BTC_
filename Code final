@@ -28,8 +28,7 @@ def graphique_courbe () :
       treatment = "?"
       x = []
       y = []
-      #remove first line
-      line = fp.readline()
+      
       #get read of 1st data line
       line = fp.readline()    
       while line!="" :
@@ -61,9 +60,12 @@ def graphique_courbe () :
 def graphique_violon () : 
 
 # Main Script
-fp = open ('data_small.csv', 'r')
 figure, axes = plt.subplots()
 
+fp = open ('data_small.csv', 'r')
+
+#remove first line
+line = fp.readline()
 
 
 
