@@ -29,12 +29,12 @@ def graphique_courbe () :
       x = []
       y = []
       
-      '''
+      '''''''''''''''''''''''''''''''''''''''''''''''''
       while line!="" :
           line=line.replace("\n", "")
           data=line.split(";")
           if len(data) == 11 :
-'''
+'''''''''''''''''''''''''''''''''''''''''''''''
               #process to retrieve mouse data
               if data[4] == mouse_id :
                   vx = int(data[7])
