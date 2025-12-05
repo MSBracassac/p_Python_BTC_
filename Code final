@@ -72,7 +72,7 @@ while line != "" :
   line = line.replace("\n", "")
   data = line.split(";")
   if len(data) == 11 :
-    .
+    graphique_courbe 
 
 
 
