@@ -29,8 +29,7 @@ def graphique_courbe () :
       x = []
       y = []
       
-      #get read of 1st data line
-      line = fp.readline()    
+      #  
       while line!="" :
           line=line.replace("\n", "")
           data=line.split(";")
@@ -65,6 +64,9 @@ fp = open ('data_small.csv', 'r')
 
 #remove first line
 line = fp.readline()
+
+#get read of 1st data line
+line = fp.readline()  
 
 
 
