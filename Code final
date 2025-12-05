@@ -30,9 +30,9 @@ def graphique_courbe () :
       y = []
       
       '''''''''''''''''''''''''''''''''''''''''''''''''
-      while line!="" :
-          line=line.replace("\n", "")
-          data=line.split(";")
+      while line != "" :
+          line = line.replace ("\n", "")
+          data = line.split (";")
           if len(data) == 11 :
 '''''''''''''''''''''''''''''''''''''''''''''''
               #process to retrieve mouse data
@@ -68,7 +68,7 @@ line = fp.readline()
 
 #get read of 1st data line
 line = fp.readline()  
-while line!="" :
+while line != "" :
   line = line.replace("\n", "")
   data = line.split(";")
   if len(data) == 11 :
