@@ -69,8 +69,8 @@ line = fp.readline()
 #get read of 1st data line
 line = fp.readline()  
 while line!="" :
-  line=line.replace("\n", "")
-  data=line.split(";")
+  line = line.replace("\n", "")
+  data = line.split(";")
 
 
 
