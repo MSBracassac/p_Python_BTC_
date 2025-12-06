@@ -27,11 +27,18 @@ def graphique_courbe (vx , vy, N_mice, mouse_id) :
       figure.savefig("out.png", dpi=150)
 
 # fonction graphique violon
-def graphique_violon (xx , yy) : 
+def graphique_violon_cecal (xx , yy) : 
     axes1.violinplot([xx, yy])
         
     figure.legend(loc="right")
     figure.savefig("out2.png", dpi=150)
+
+def graphique_violon_ileal (xx , yy) : 
+    axes2.violinplot([xx, yy])
+        
+    figure.legend(loc="right")
+    figure.savefig("out3.png", dpi=150)
+    
 
 def Mouse (a) : 
     a = 1
@@ -69,8 +76,13 @@ for i in range (1, N_mice+1) :
     treatment = "?"
     x = []
     y = []
-    xx = []
-    yy = []
+    
+    x2 = []
+    y2 = []
+    
+    x3 = []
+    y3 = []
+    
     fp = open ('data_small.csv', 'r')
 
     #remove first line
@@ -97,82 +109,33 @@ for i in range (1, N_mice+1) :
             treatment = data[5]
             
         treatment2 = data[5]
+    #Donnée Diagramme violon cecal
         if data[2] == "cecal" :
             if treatment2 == "ABX" :
                 vxx = math.log10(float(data[8]))
-                xx.append(vxx)
+                x2.append(vxx)
             else :
                 vyy = math.log10(float(data[8]))
-                yy.append(vyy)
-            #print(line)
+                y2.append(vyy)
+                
+    #Donnée Diagramme violon ileal
+        elif data[2] == "ileal" :
+            if treatment2 == "ABX" :
+                vxxx = math.log10(float(data[8]))
+                x3.append(vxxx)
+            else :
+                vyyy = math.log10(float(data[8]))
+                y3.append(vyyy)
     
     
     #get next line
       line = fp.readline()
     
     graphique_courbe (vx , vy, N_mice, mouse_id)
-    graphique_violon (xx , yy)
+    graphique_violon_cecal (x2 , y2)
+    graphique_violon_ileal (x3 , y3)
     
     
     
     
     fp.close()
-
-
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-from matplotlib import pyplot as plt
-import math
-figure1, axes1 = plt.subplots()
-figure2, axes2 = plt.subplots()
-
-N_mice = 16
-
-for i in range (1, N_mice+1) :
-    x = []
-    y = []
-    xx = []
-    yy = []
-    fp = open("data_small.csv")
-    #remove first line
-    line = fp.readline()
-    #get read of 1st data line
-    line = fp.readline()    
-    while line!="" :
-        line=line.replace("\n", "")
-        data=line.split(";")
-        if len(data) == 11 :
-            treatment = data[5]
-            if data[2] == "cecal" :
-                if treatment == "ABX" :
-                    vx = math.log10(float(data[8]))
-                    x.append(vx)
-                else :
-                    vy = math.log10(float(data[8]))
-                    y.append(vy)
-                print(line)
-            if data[2] == "ileal" :
-                if treatment == "ABX" :
-                    vxx = math.log10(float(data[8]))
-                    xx.append(vxx)
-                else :
-                    vyy = math.log10(float(data[8]))
-                    yy.append(vyy)
-                print(line)
-            #retrieve treatment
-    #get next line
-            line = fp.readline()
-    fp.close()
-    clr = "#0000FF"
-   
-    if treatment == "ABX" :
-        clr = "#FF0000"
-    axes1.violinplot([x, y])
-    axes2.violinplot([xx, yy])
-    
-figure1.legend(loc="right")
-figure1.savefig("out.png", dpi=150)
-
-figure2.legend(loc="right")
-figure2.savefig("out.png", dpi=150)
-
