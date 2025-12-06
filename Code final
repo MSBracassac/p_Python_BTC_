@@ -21,7 +21,7 @@ def graphique_courbe (vx , vy, N_mice, mouse_id) :
       clr = "#0000FF"
       if treatment == "ABX" :
           clr = "#FF0000"
-      axes.plot(x, y, label=mouse_id, color=clr, alpha=0.5)
+      axes.plot(x, y, color=clr, alpha=0.5)
       
       figure.legend(loc="right")
       figure.savefig("out.png", dpi=150)
@@ -33,11 +33,35 @@ def graphique_violon (vx , vy, N_mice, mouse_id) :
     figure.legend(loc="right")
     figure.savefig("out2.png", dpi=150)
 
+def Mouse (a) : 
+    a = 1
+    b = 0
+    fp = open ('data_medium.csv', 'r')
+    line = fp.readline()
+    line = fp.readline()
+    
+    while line != "" :
+      line = line.replace("\n", "")
+      data = line.split(";")
+      line = fp.readline()
+      a = a+1
+    
+    fp.close()
+    return (a)
+    
+    
+    
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 Main Script
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
-N_mice = 16
+c=0
+b = Mouse (c)
+print (b)
+
+a=0
+
+N_mice = b
 for i in range (1, N_mice+1) :
     mouse_id = "00" + str(i)
     mouse_id = mouse_id[-3:]
@@ -52,25 +76,28 @@ for i in range (1, N_mice+1) :
     
     #get read of 1st data line
     line = fp.readline()  
+    a= a+1
+    print("a=",a)
     while line != "" :
       line = line.replace("\n", "")
       data = line.split(";")
       if len(data) == 11 :
         #process to retrieve mouse data
         if data[4] == mouse_id :
-          vx = int(data[7])
-          vy = math.log10(float(data[8]))
-          print(line)
-          #add x and y
-          x.append(vx)
-          y.append(vy)
-          #retrieve treatment
-          treatment = data[5]  
+
+            vx = int(data[7])
+            vy = math.log10(float(data[8]))
+            #print(line)
+            #add x and y
+            x.append(vx)
+            y.append(vy)
+            #retrieve treatment
+            treatment = data[5]
+
     
     
     #get next line
       line = fp.readline()
-    
     
     graphique_courbe (vx , vy, N_mice, mouse_id)
     graphique_violon (vx , vy, N_mice, mouse_id)
