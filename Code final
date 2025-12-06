@@ -11,6 +11,8 @@ from matplotlib import pyplot as plt
 import math
 figure, axes = plt.subplots()
 figure1, axes1 = plt.subplots()
+figure2, axes2 = plt.subplots()
+
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 Fonctions
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
