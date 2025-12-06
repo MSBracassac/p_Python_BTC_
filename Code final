@@ -58,7 +58,6 @@ def graphique_violon_ileal (x3 , y3) :
 
 def Mouse (a) : 
     a = 1
-    b = 0
     fp = open ('data_small.csv', 'r')
     line = fp.readline()
     line = fp.readline()
