@@ -112,13 +112,16 @@ for i in range (1, N_mice+1) :
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 from matplotlib import pyplot as plt
 import math
-figure, axes = plt.subplots()
+figure1, axes1 = plt.subplots()
+figure2, axes2 = plt.subplots()
 
 N_mice = 16
 
 for i in range (1, N_mice+1) :
     x = []
     y = []
+    xx = []
+    yy = []
     fp = open("data_small.csv")
     #remove first line
     line = fp.readline()
@@ -137,7 +140,14 @@ for i in range (1, N_mice+1) :
                     vy = math.log10(float(data[8]))
                     y.append(vy)
                 print(line)
-                
+            if data[2] == "ileal" :
+                if treatment == "ABX" :
+                    vxx = math.log10(float(data[8]))
+                    xx.append(vxx)
+                else :
+                    vyy = math.log10(float(data[8]))
+                    yy.append(vyy)
+                print(line)
             #retrieve treatment
     #get next line
             line = fp.readline()
@@ -146,8 +156,12 @@ for i in range (1, N_mice+1) :
    
     if treatment == "ABX" :
         clr = "#FF0000"
-    axes.violinplot([x, y])
+    axes1.violinplot([x, y])
+    axes2.violinplot([xx, yy])
     
-figure.legend(loc="right")
-figure.savefig("out.png", dpi=150)
+figure1.legend(loc="right")
+figure1.savefig("out.png", dpi=150)
+
+figure2.legend(loc="right")
+figure2.savefig("out.png", dpi=150)
 
