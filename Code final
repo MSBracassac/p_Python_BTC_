@@ -23,7 +23,13 @@ def graphique_courbe (vx , vy, N_mice, mouse_id) :
       clr = "#0000FF"
       if treatment == "ABX" :
           clr = "#FF0000"
+
+      axes.set_title('Fecal live bacteria', fontsize= 20)
+      axes.set_xlabel('Washout day', fontsize=10)
+      axes.set_ylabel('log10 (live bacteria/wet g', fontsize=10)
+      
       axes.plot(x, y, color=clr, alpha=0.5)
+      
       
       figure.legend(loc="right")
       figure.savefig("out.png", dpi=150)
