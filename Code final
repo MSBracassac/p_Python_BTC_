@@ -64,7 +64,6 @@ def Mouse (a) :
     
     while line != "" :
       line = line.replace("\n", "")
-      data = line.split(";")
       line = fp.readline()
       a = a+1
     
