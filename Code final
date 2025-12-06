@@ -27,8 +27,8 @@ def graphique_courbe (vx , vy, N_mice, mouse_id) :
       figure.savefig("out.png", dpi=150)
 
 # fonction graphique violon
-def graphique_violon (vx , vy, N_mice) : 
-    axes1.violinplot([vx, vy])
+def graphique_violon (xx , yy) : 
+    axes1.violinplot([xx, yy])
         
     figure.legend(loc="right")
     figure.savefig("out2.png", dpi=150)
@@ -69,6 +69,8 @@ for i in range (1, N_mice+1) :
     treatment = "?"
     x = []
     y = []
+    xx = []
+    yy = []
     fp = open ('data_small.csv', 'r')
 
     #remove first line
@@ -93,14 +95,23 @@ for i in range (1, N_mice+1) :
             y.append(vy)
             #retrieve treatment
             treatment = data[5]
-
+            
+        treatment2 = data[5]
+        if data[2] == "cecal" :
+            if treatment2 == "ABX" :
+                vxx = math.log10(float(data[8]))
+                xx.append(vxx)
+            else :
+                vyy = math.log10(float(data[8]))
+                yy.append(vyy)
+            #print(line)
     
     
     #get next line
       line = fp.readline()
     
     graphique_courbe (vx , vy, N_mice, mouse_id)
-    graphique_violon (vx , vy, N_mice)
+    graphique_violon (xx , yy)
     
     
     
