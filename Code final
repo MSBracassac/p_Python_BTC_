@@ -35,22 +35,22 @@ def graphique_courbe (vx , vy, N_mice, mouse_id) :
       figure.savefig("out.png", dpi=150)
 
 # fonction graphique violon
-def graphique_violon_cecal (xx , yy) : 
+def graphique_violon_cecal (x2 , y2) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
     axes1.set_xlabel("treatment", fontsize = 10)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
     
-    axes1.violinplot([xx, yy])
+    axes1.violinplot([x2, y2])
     figure.legend(loc="right")
     figure.savefig("out2.png", dpi=150)
     
-def graphique_violon_ileal (xxx , yyy) :  
+def graphique_violon_ileal (x3 , y3) :  
     axes2.set_title("Ileal live bacteria", fontsize = 20)
     axes2.set_xlabel("treatment", fontsize = 10)
     axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
     
-    axes2.violinplot([xxx, yyy])
+    axes2.violinplot([x3, y3])
     
     figure.legend(loc="right")
     figure.savefig("out3.png", dpi=150)
