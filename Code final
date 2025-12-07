@@ -43,10 +43,12 @@ def graphic_violin_cecal (x2, y2, treatment) :
         
     vp=axes1.violinplot([x2,y2])
 
-    colors=['#0000FF', '#FF0000']
+    colors=['#5182CC', '#F35D5DFF']
+    edge_colors=['#0000FF', '#FF0000']
     
     for i, body in enumerate(vp['bodies']):
         body.set_facecolor(colors[i])
+        body.set_edgecolor(edge_colors[i])
     
         
     figure1.legend(loc="right")
@@ -57,9 +59,6 @@ def graphic_violin_ileal (x3, y3) :
     axes2.set_xlabel("treatment", fontsize = 10)
     axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
     
-    clr = "#0000FF"
-    if treatment == "ABX" :
-        clr = "#FF0000"
     
     vp=axes2.violinplot([x3, y3])
     
@@ -171,8 +170,6 @@ for i in range (1, N_mice+1) :
     graphic_basic (vx , vy, N_mice, mouse_id)
     graphic_violin_cecal (x2 , y2, treatment2)
     graphic_violin_ileal (x3 , y3)
-    
-    
     
     
     fp.close()
