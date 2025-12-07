@@ -40,13 +40,8 @@ def graphic_violin_cecal (x2, y2, treatment) :
     axes1.set_xlabel("treatment", fontsize = 10)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
         
-    data = [x2,y2]
-    clr = "#0000FF"
-    if treatment == "ABX" :
-        clr = "#F35D5DFF"
         
-        
-    vp=axes1.violinplot(data)
+    vp=axes1.violinplot([x2,y2])
 
     colors=['#0000FF', '#FF0000']
     
@@ -68,7 +63,7 @@ def graphic_violin_ileal (x3, y3) :
     
     vp=axes2.violinplot([x3, y3])
     
-    colors=['#0000FF', '#F35D5DFF']
+    colors=['#5182CC', '#F35D5DFF']
     edge_colors=['#0000FF', '#FF0000']
     
     
@@ -174,7 +169,7 @@ for i in range (1, N_mice+1) :
     
     #show the different graphics
     graphic_basic (vx , vy, N_mice, mouse_id)
-    graphic_violin_cecal (x2 , y2)
+    graphic_violin_cecal (x2 , y2, treatment2)
     graphic_violin_ileal (x3 , y3)
     
     
