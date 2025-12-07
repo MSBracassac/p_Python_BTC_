@@ -34,23 +34,24 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
       figure.savefig("out.png", dpi=150)
 
 # violin graphic function 
-def graphic_violin_cecal (x2, y2) : 
+def graphic_violin_cecal (x2, y2, treatment) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
     axes1.set_xlabel("treatment", fontsize = 10)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
         
-    data = [xx,yy]
+    data = [x2,y2]
     clr = "#0000FF"
     if treatment == "ABX" :
-        clr = "#FF0000"
+        clr = "#F35D5DFF"
         
         
     vp=axes1.violinplot(data)
 
-        
-    for body in vp['bodies']:
-        body.set_facecolor(clr)
+    colors=['#0000FF', '#FF0000']
+    
+    for i, body in enumerate(vp['bodies']):
+        body.set_facecolor(colors[i])
     
         
     figure1.legend(loc="right")
@@ -61,7 +62,19 @@ def graphic_violin_ileal (x3, y3) :
     axes2.set_xlabel("treatment", fontsize = 10)
     axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
     
-    axes2.violinplot([x3, y3])
+    clr = "#0000FF"
+    if treatment == "ABX" :
+        clr = "#FF0000"
+    
+    vp=axes2.violinplot([x3, y3])
+    
+    colors=['#0000FF', '#F35D5DFF']
+    edge_colors=['#0000FF', '#FF0000']
+    
+    
+    for i, body in enumerate(vp['bodies']):
+        body.set_facecolor(colors[i])
+        body.set_edgecolor(edge_colors[i])
     
     figure2.legend(loc="right")
     figure2.savefig("out3.png", dpi=150)
