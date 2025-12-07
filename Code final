@@ -39,9 +39,20 @@ def graphic_violin_cecal (x2, y2) :
     axes1.set_title("Cecal live bacteria", fontsize = 20)
     axes1.set_xlabel("treatment", fontsize = 10)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
+        
+    data = [xx,yy]
+    clr = "#0000FF"
+    if treatment == "ABX" :
+        clr = "#FF0000"
+        
+        
+    vp=axes1.violinplot(data)
+
+        
+    for body in vp['bodies']:
+        body.set_facecolor(clr)
     
-    axes1.violinplot([x2, y2])
-    
+        
     figure1.legend(loc="right")
     figure1.savefig("out2.png", dpi=150)
     
