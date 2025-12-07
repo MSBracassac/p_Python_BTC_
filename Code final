@@ -14,10 +14,10 @@ figure1, axes1 = plt.subplots()
 figure2, axes2 = plt.subplots()
 
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-Fonctions
+Functions
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
-# basic graphic fonction
+# basic graphic function
 def graphic_basic (vx, vy, N_mice, mouse_id) :
   #for mouse_id in mice :      
       clr = "#0000FF"
@@ -33,7 +33,7 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
       figure.legend(loc="right")
       figure.savefig("out.png", dpi=150)
 
-# violin graphic fonction 
+# violin graphic function 
 def graphic_violin_cecal (x2, y2) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
