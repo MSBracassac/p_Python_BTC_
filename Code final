@@ -5,7 +5,7 @@
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-Bibliothèques
+Library
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 from matplotlib import pyplot as plt
 import math
@@ -17,8 +17,8 @@ figure2, axes2 = plt.subplots()
 Fonctions
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 
-# fonction graphique courbe
-def graphique_courbe (vx , vy, N_mice, mouse_id) :
+# basic graphic fonction
+def graphic_basic (vx, vy, N_mice, mouse_id) :
   #for mouse_id in mice :      
       clr = "#0000FF"
       if treatment == "ABX" :
@@ -28,24 +28,24 @@ def graphique_courbe (vx , vy, N_mice, mouse_id) :
       axes.set_xlabel('Washout day', fontsize=10)
       axes.set_ylabel('log10 (live bacteria/wet g', fontsize=10)
       
-      axes.plot(x, y, color=clr, alpha=0.5)
-      
+      axes.plot(x, y, color=clr, alpha=0.5)      
       
       figure.legend(loc="right")
       figure.savefig("out.png", dpi=150)
 
-# fonction graphique violon
-def graphique_violon_cecal (x2 , y2) : 
+# violin graphic fonction 
+def graphic_violin_cecal (x2, y2) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
     axes1.set_xlabel("treatment", fontsize = 10)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
     
     axes1.violinplot([x2, y2])
+    
     figure1.legend(loc="right")
     figure1.savefig("out2.png", dpi=150)
     
-def graphique_violon_ileal (x3 , y3) :  
+def graphic_violin_ileal (x3, y3) :  
     axes2.set_title("Ileal live bacteria", fontsize = 20)
     axes2.set_xlabel("treatment", fontsize = 10)
     axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
@@ -104,8 +104,8 @@ for i in range (1, N_mice+1) :
     
     #get read of 1st data line
     line = fp.readline()  
-    a= a+1
-    print("a=",a)
+    a = a+1
+    print("a =",a)
     while line != "" :
       line = line.replace("\n", "")
       data = line.split(";")
@@ -115,7 +115,6 @@ for i in range (1, N_mice+1) :
 
             vx = int(data[7])
             vy = math.log10(float(data[8]))
-            #print(line)
             #add x and y
             x.append(vx)
             y.append(vy)
@@ -123,20 +122,24 @@ for i in range (1, N_mice+1) :
             treatment = data[5]
             
         treatment2 = data[5]
-    #Donnée Diagramme violon cecal
+    #retrieve data for the violin graphic of cecal
         if data[2] == "cecal" :
+            #retrieve data for ABX in cecal
             if treatment2 == "ABX" :
                 vxx = math.log10(float(data[8]))
                 x2.append(vxx)
+            #retrieve data for placebo in cecal
             else :
                 vyy = math.log10(float(data[8]))
                 y2.append(vyy)
                 
-    #Donnée Diagramme violon ileal
+    #retrieve data for the violin graphic of ileal
         elif data[2] == "ileal" :
+            #retrieve data for ABX in ileal
             if treatment2 == "ABX" :
                 vxxx = math.log10(float(data[8]))
                 x3.append(vxxx)
+            #retrieve data for placebo in ileal
             else :
                 vyyy = math.log10(float(data[8]))
                 y3.append(vyyy)
@@ -145,9 +148,10 @@ for i in range (1, N_mice+1) :
     #get next line
       line = fp.readline()
     
-    graphique_courbe (vx , vy, N_mice, mouse_id)
-    graphique_violon_cecal (x2 , y2)
-    graphique_violon_ileal (x3 , y3)
+    #show the different graphics
+    graphic_basic (vx , vy, N_mice, mouse_id)
+    graphic_violin_cecal (x2 , y2)
+    graphic_violin_ileal (x3 , y3)
     
     
     
