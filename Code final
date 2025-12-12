@@ -30,7 +30,7 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
       #Put the legend on the graphic
       ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
       PLA = mpatches.Patch(color='#5182CC', label='Placebo')
-      axes.legend(handles=[ABX, PLA], loc="right")
+      axes.legend(handles=[ABX, PLA], loc="upper right")
 
       #Name the axes
       axes.set_xlabel('Washout day', fontsize=15)
