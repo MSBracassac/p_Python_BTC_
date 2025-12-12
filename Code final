@@ -8,6 +8,7 @@
 Library
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 from matplotlib import pyplot as plt
+import matplotlib.patches as mpatches
 import math
 figure, axes = plt.subplots()
 figure1, axes1 = plt.subplots()
@@ -25,6 +26,11 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
           clr = "#FF0000"
 
       axes.set_title('Fecal live bacteria', fontsize= 20)
+
+      ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
+      PLA = mpatches.Patch(color='#5182CC', label='Placebo')
+      axes.legend(handles=[ABX, PLA])
+
       axes.set_xlabel('Washout day', fontsize=15)
       axes.set_ylabel('log10 (live bacteria/wet g', fontsize=15)
       
