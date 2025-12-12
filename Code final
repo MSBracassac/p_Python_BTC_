@@ -27,10 +27,12 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
 
       axes.set_title('Fecal live bacteria', fontsize= 20)
 
+      #Put the legend on the graphic
       ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
       PLA = mpatches.Patch(color='#5182CC', label='Placebo')
-      axes.legend(handles=[ABX, PLA])
+      axes.legend(handles=[ABX, PLA], loc="right")
 
+      #Name the axes
       axes.set_xlabel('Washout day', fontsize=15)
       axes.set_ylabel('log10 (live bacteria/wet g', fontsize=15)
       
@@ -43,6 +45,13 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
 def graphic_violin_cecal (x2, y2, treatment) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
+    
+    #Put the legend on the graphic
+    ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
+    PLA = mpatches.Patch(color='#5182CC', label='Placebo')
+    axes1.legend(handles=[ABX, PLA], loc="lower right")
+    
+    #Name the axes
     axes1.set_xlabel("treatment", fontsize = 15)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
         
@@ -50,6 +59,7 @@ def graphic_violin_cecal (x2, y2, treatment) :
     vp=axes1.violinplot([x2,y2])
     axes1.scatter(x2, y2, marker="x")
 
+    #Colors of the graphic
     colors=['#5182CC', '#F35D5DFF']
     edge_colors=['#0000FF', '#FF0000']
     
@@ -63,6 +73,13 @@ def graphic_violin_cecal (x2, y2, treatment) :
     
 def graphic_violin_ileal (x3, y3) :  
     axes2.set_title("Ileal live bacteria", fontsize = 20)
+    
+    #Put the legend on the graphic
+    ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
+    PLA = mpatches.Patch(color='#5182CC', label='Placebo')
+    axes2.legend(handles=[ABX, PLA], loc="lower right")
+  
+    #Name the axes
     axes2.set_xlabel("treatment", fontsize = 15)
     axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
     
@@ -70,6 +87,7 @@ def graphic_violin_ileal (x3, y3) :
     vp=axes2.violinplot([x3, y3])
     axes2.scatter(x3, y3, marker="x")
     
+    #Colors of the graphic
     colors=['#5182CC', '#F35D5DFF']
     edge_colors=['#0000FF', '#FF0000']
     
@@ -79,8 +97,7 @@ def graphic_violin_ileal (x3, y3) :
         body.set_edgecolor(edge_colors[i])
     
     figure2.legend(loc="right")
-    figure2.savefig("out3.png", dpi=150)
-    
+    figure2.savefig("out3.png", dpi=150)    
 
 def Mouse (a) : 
     a = 1
