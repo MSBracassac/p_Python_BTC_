@@ -67,7 +67,7 @@ def graphic_violin_cecal (x2, y2, treatment) :
         body.set_facecolor(colors[i])
         body.set_edgecolor(edge_colors[i])
     
-        
+    figure1.gca().set_xticklabels([])    
     figure1.legend(loc="right")
     figure1.savefig("out2.png", dpi=150)
     
@@ -95,7 +95,8 @@ def graphic_violin_ileal (x3, y3) :
     for i, body in enumerate(vp['bodies']):
         body.set_facecolor(colors[i])
         body.set_edgecolor(edge_colors[i])
-    
+
+    figure2.gca().set_xticklabels([])
     figure2.legend(loc="right")
     figure2.savefig("out3.png", dpi=150)    
 
