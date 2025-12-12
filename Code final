@@ -25,8 +25,8 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
           clr = "#FF0000"
 
       axes.set_title('Fecal live bacteria', fontsize= 20)
-      axes.set_xlabel('Washout day', fontsize=10)
-      axes.set_ylabel('log10 (live bacteria/wet g', fontsize=10)
+      axes.set_xlabel('Washout day', fontsize=15)
+      axes.set_ylabel('log10 (live bacteria/wet g', fontsize=15)
       
       axes.plot(x, y, color=clr, alpha=0.5)      
       
@@ -37,8 +37,8 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
 def graphic_violin_cecal (x2, y2, treatment) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
-    axes1.set_xlabel("treatment", fontsize = 10)
-    axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
+    axes1.set_xlabel("treatment", fontsize = 15)
+    axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
         
         
     vp=axes1.violinplot([x2,y2])
@@ -57,8 +57,8 @@ def graphic_violin_cecal (x2, y2, treatment) :
     
 def graphic_violin_ileal (x3, y3) :  
     axes2.set_title("Ileal live bacteria", fontsize = 20)
-    axes2.set_xlabel("treatment", fontsize = 10)
-    axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 10)
+    axes2.set_xlabel("treatment", fontsize = 15)
+    axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
     
     
     vp=axes2.violinplot([x3, y3])
