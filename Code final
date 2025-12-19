@@ -41,8 +41,9 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
       figure.legend(loc="right")
       figure.savefig("out.png", dpi=150)
 
-# violin graphic function 
-def graphic_violin_cecal (x2, y2, treatment) : 
+# violin graphic function
+# cecal violin graphic
+def graphic_violin_cecal (ABX1, placebo1, treatment) : 
     
     axes1.set_title("Cecal live bacteria", fontsize = 20)
     
@@ -56,8 +57,8 @@ def graphic_violin_cecal (x2, y2, treatment) :
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
         
         
-    vp=axes1.violinplot([x2,y2])
-    axes1.scatter(x2, y2, marker="x")
+    vp=axes1.violinplot([ABX1, placebo1])
+    axes1.scatter(ABX1, placebo1, marker="x")
 
     #Colors of the graphic
     colors=['#5182CC', '#F35D5DFF']
@@ -70,8 +71,9 @@ def graphic_violin_cecal (x2, y2, treatment) :
     figure1.gca().set_xticklabels([])    
     figure1.legend(loc="right")
     figure1.savefig("out2.png", dpi=150)
-    
-def graphic_violin_ileal (x3, y3) :  
+
+#ileal violin graphic
+def graphic_violin_ileal (ABX2, placebo2) :  
     axes2.set_title("Ileal live bacteria", fontsize = 20)
     
     #Put the legend on the graphic
@@ -84,8 +86,8 @@ def graphic_violin_ileal (x3, y3) :
     axes2.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
     
     
-    vp=axes2.violinplot([x3, y3])
-    axes2.scatter(x3, y3, marker="x")
+    vp=axes2.violinplot([ABX2, placebo2])
+    axes2.scatter(ABX2, placebo2, marker="x")
     
     #Colors of the graphic
     colors=['#5182CC', '#F35D5DFF']
@@ -135,13 +137,13 @@ for i in range (1, N_mice+1) :
     x = []
     y = []
     
-    x2 = []
-    y2 = []
+    ABX1 = []
+    placebo1 = []
     
-    x3 = []
-    y3 = []
+    ABX2 = []
+    placebo2= []
     
-    fp = open ('data_small.csv', 'r')
+    fp = open ('data_real.csv', 'r')
 
     #remove first line
     line = fp.readline()
@@ -170,23 +172,23 @@ for i in range (1, N_mice+1) :
         if data[2] == "cecal" :
             #retrieve data for ABX in cecal
             if treatment2 == "ABX" :
-                vxx = math.log10(float(data[8]))
-                x2.append(vxx)
+                ABX_cecal = math.log10(float(data[8]))
+                ABX1.append(ABX_cecal)
             #retrieve data for placebo in cecal
             else :
-                vyy = math.log10(float(data[8]))
-                y2.append(vyy)
+                placebo_cecal = math.log10(float(data[8]))
+                placebo1.append(placebo_cecal)
                 
     #retrieve data for the violin graphic of ileal
         elif data[2] == "ileal" :
             #retrieve data for ABX in ileal
             if treatment2 == "ABX" :
-                vxxx = math.log10(float(data[8]))
-                x3.append(vxxx)
+                ABX_ileal = math.log10(float(data[8]))
+                ABX2.append(ABX_ileal)
             #retrieve data for placebo in ileal
             else :
-                vyyy = math.log10(float(data[8]))
-                y3.append(vyyy)
+                placebo_ileal = math.log10(float(data[8]))
+                placebo2.append(placebo_ileal)
     
     
     #get next line
@@ -194,8 +196,8 @@ for i in range (1, N_mice+1) :
     
     #show the different graphics
     graphic_basic (vx , vy, N_mice, mouse_id)
-    graphic_violin_cecal (x2 , y2, treatment2)
-    graphic_violin_ileal (x3 , y3)
+    graphic_violin_cecal (ABX1 , placebo1, treatment2)
+    graphic_violin_ileal (ABX2 , placebo2)
     
     
     fp.close()
