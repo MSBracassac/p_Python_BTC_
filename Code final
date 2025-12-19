@@ -50,7 +50,7 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
     #Put the legend on the graphic
     ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
     PLA = mpatches.Patch(color='#5182CC', label='Placebo')
-    axes1.legend(handles=[ABX, PLA], loc="lower right")
+    axes1.legend(handles=[ABX, PLA], loc="lower center")
     
     #Name the axes
     axes1.set_xlabel("treatment", fontsize = 15)
@@ -58,7 +58,7 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
         
         
     vp=axes1.violinplot([ABX1, placebo1])
-    axes1.scatter(ABX1, placebo1, marker="x")
+    #axes1.scatter(ABX1, placebo1, marker="x")
 
     #Colors of the graphic
     colors=['#5182CC', '#F35D5DFF']
@@ -67,8 +67,10 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
     for i, body in enumerate(vp['bodies']):
         body.set_facecolor(colors[i])
         body.set_edgecolor(edge_colors[i])
-    
-    figure1.gca().set_xticklabels([])    
+
+    #get read of the values in x axe
+    figure1.gca().set_xticklabels([])  
+
     figure1.legend(loc="right")
     figure1.savefig("out2.png", dpi=150)
 
@@ -79,7 +81,7 @@ def graphic_violin_ileal (ABX2, placebo2) :
     #Put the legend on the graphic
     ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
     PLA = mpatches.Patch(color='#5182CC', label='Placebo')
-    axes2.legend(handles=[ABX, PLA], loc="lower right")
+    axes2.legend(handles=[ABX, PLA], loc="lower center")
   
     #Name the axes
     axes2.set_xlabel("treatment", fontsize = 15)
@@ -87,7 +89,7 @@ def graphic_violin_ileal (ABX2, placebo2) :
     
     
     vp=axes2.violinplot([ABX2, placebo2])
-    axes2.scatter(ABX2, placebo2, marker="x")
+    #axes2.scatter(ABX2, placebo2, marker="x")
     
     #Colors of the graphic
     colors=['#5182CC', '#F35D5DFF']
@@ -98,7 +100,9 @@ def graphic_violin_ileal (ABX2, placebo2) :
         body.set_facecolor(colors[i])
         body.set_edgecolor(edge_colors[i])
 
+    #get read of the values in x axe
     figure2.gca().set_xticklabels([])
+
     figure2.legend(loc="right")
     figure2.savefig("out3.png", dpi=150)    
 
