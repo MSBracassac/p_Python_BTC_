@@ -72,7 +72,7 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
     figure1.gca().set_xticklabels([])  
 
     figure1.legend(loc="right")
-    figure1.savefig("out2.png", dpi=150)
+    figure1.savefig("cecal.png", dpi=150)
 
 #ileal violin graphic
 def graphic_violin_ileal (ABX2, placebo2) :  
@@ -104,7 +104,7 @@ def graphic_violin_ileal (ABX2, placebo2) :
     figure2.gca().set_xticklabels([])
 
     figure2.legend(loc="right")
-    figure2.savefig("out3.png", dpi=150)    
+    figure2.savefig("ileal.png", dpi=150)    
 
 def Mouse (a) : 
     a = 1
