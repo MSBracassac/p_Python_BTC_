@@ -37,8 +37,7 @@ def graphic_basic (vx, vy, N_mice, mouse_id) :
       axes.set_ylabel('log10 (live bacteria/wet g', fontsize=15)
       
       axes.plot(x, y, color=clr, alpha=0.5)      
-      
-      figure.legend(loc="right")
+     
       figure.savefig("out.png", dpi=150)
 
 # violin graphic function
@@ -56,7 +55,7 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
     axes1.set_xlabel("treatment", fontsize = 15)
     axes1.set_ylabel("log10(live bacteria/wet g)", fontsize = 15)
         
-        
+
     vp=axes1.violinplot([ABX1, placebo1])
     #axes1.scatter(ABX1, placebo1, marker="x")
 
@@ -71,7 +70,6 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
     #get read of the values in x axe
     figure1.gca().set_xticklabels([])  
 
-    figure1.legend(loc="right")
     figure1.savefig("cecal.png", dpi=150)
 
 #ileal violin graphic
@@ -103,12 +101,11 @@ def graphic_violin_ileal (ABX2, placebo2) :
     #get read of the values in x axe
     figure2.gca().set_xticklabels([])
 
-    figure2.legend(loc="right")
     figure2.savefig("ileal.png", dpi=150)    
 
-def Mouse (a) : 
+def Mouse (): 
     a = 1
-    fp = open ('data_small.csv', 'r')
+    fp = open ('data_real.csv', 'r')
     line = fp.readline()
     line = fp.readline()
     
@@ -125,12 +122,8 @@ def Mouse (a) :
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 Main Script
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-
-c=0
-b = Mouse (c)
-print (b)
-
-a=0
+b = Mouse()
+print ("line ", b)
 
 N_mice = b
 for i in range (1, N_mice+1) :
@@ -154,8 +147,6 @@ for i in range (1, N_mice+1) :
     
     #get read of 1st data line
     line = fp.readline()  
-    a = a+1
-    print("a =",a)
     while line != "" :
       line = line.replace("\n", "")
       data = line.split(";")
@@ -163,11 +154,11 @@ for i in range (1, N_mice+1) :
         #process to retrieve mouse data
         if data[4] == mouse_id :
 
-            vx = int(data[7])
-            vy = math.log10(float(data[8]))
+            datax = int(data[7])
+            datay = math.log10(float(data[8]))
             #add x and y
-            x.append(vx)
-            y.append(vy)
+            x.append(datax)
+            y.append(datay)
             #retrieve treatment
             treatment = data[5]
             
@@ -197,9 +188,8 @@ for i in range (1, N_mice+1) :
     
     #get next line
       line = fp.readline()
-    
     #show the different graphics
-    graphic_basic (vx , vy, N_mice, mouse_id)
+    graphic_basic (x , y, N_mice, mouse_id)
     graphic_violin_cecal (ABX1 , placebo1, treatment2)
     graphic_violin_ileal (ABX2 , placebo2)
     
