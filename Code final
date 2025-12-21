@@ -112,7 +112,7 @@ def graphic_violin_ileal (ABX2, placebo2) :
 def Mouse (): 
     mouse_list = [ ]
     
-    fp = open (data_file, 'r')
+    fp = open ('data_real.csv', 'r')
     
     #remove first line
     line = fp.readline()
@@ -154,7 +154,7 @@ for mouse_id in mouse_list :
     x = []
     y = []
     
-    fp = open (data_file, 'r')
+    fp = open ('data_real.csv', 'r')
     line = fp.readline() #remove first line
     
     #get read of 1st data line
@@ -194,7 +194,7 @@ placebo1 = []
 ABX2 = []
 placebo2= []
 
-fp = open (data_file, 'r')
+fp = open ('data_real.csv', 'r')
 
 #remove first line
 line = fp.readline()
