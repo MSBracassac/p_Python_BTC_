@@ -61,7 +61,7 @@ def graphic_violin_cecal (ABX1, placebo1, treatment) :
 
     #Colors of the graphic
     colors=['#F35D5DFF', '#5182CC']
-    edge_colors=['#0000FF', '#FF0000']
+    edge_colors=['#FF0000', '#0000FF']
     
     for i, body in enumerate(vp['bodies']):
         body.set_facecolor(colors[i])
@@ -91,7 +91,7 @@ def graphic_violin_ileal (ABX2, placebo2) :
     
     #Colors of the graphic
     colors=['#F35D5DFF', '#5182CC']
-    edge_colors=['#0000FF', '#FF0000']
+    edge_colors=['#FF0000', '#0000FF']
     
     
     for i, body in enumerate(vp['bodies']):
@@ -104,16 +104,19 @@ def graphic_violin_ileal (ABX2, placebo2) :
     figure2.savefig("ileal.png", dpi=150)    
 
 def Mouse (): 
-    a = 1
+    a = 0
     fp = open ('data_real.csv', 'r')
-    line = fp.readline()
+    
+    # skip heder
     line = fp.readline()
     
+    line = fp.readline()
     while line != "" :
-      line = line.replace("\n", "")
-      line = fp.readline()
       a = a+1
-    
+      # read next line  
+      line = fp.readline()
+      #line = line.replace("\n", "")
+        
     fp.close()
     return (a)
     
@@ -122,11 +125,11 @@ def Mouse ():
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 Main Script
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-b = Mouse()
-print ("line ", b)
+N_mice = Mouse()
+print ("line ", N_mice)
+#target_path = input("Give the path were you want to save the result please")
 
-N_mice = b
-for i in range (1, N_mice+1) :
+for i in range (1, N_mice) :
     mouse_id = "00" + str(i)
     mouse_id = mouse_id[-3:]
     mouse_id = "ABX" + mouse_id
@@ -163,7 +166,7 @@ for i in range (1, N_mice+1) :
             treatment = data[5]
             
         treatment2 = data[5]
-    #retrieve data for the violin graphic of cecal
+        #retrieve data for the violin graphic of cecal
         if data[2] == "cecal" :
             #retrieve data for ABX in cecal
             if treatment2 == "ABX" :
@@ -174,7 +177,7 @@ for i in range (1, N_mice+1) :
                 placebo_cecal = math.log10(float(data[8]))
                 placebo1.append(placebo_cecal)
                 
-    #retrieve data for the violin graphic of ileal
+        #retrieve data for the violin graphic of ileal
         elif data[2] == "ileal" :
             #retrieve data for ABX in ileal
             if treatment2 == "ABX" :
@@ -188,10 +191,13 @@ for i in range (1, N_mice+1) :
     
     #get next line
       line = fp.readline()
+    
+    
+    
     #show the different graphics
     graphic_basic (x , y, N_mice, mouse_id)
     graphic_violin_cecal (ABX1 , placebo1, treatment2)
     graphic_violin_ileal (ABX2 , placebo2)
     
-    
-    fp.close()
+    fp.close()  
+print("END")
