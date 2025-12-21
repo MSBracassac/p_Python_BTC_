@@ -28,10 +28,12 @@ Functions
 # basic graphic function
 def graphic_basic_init() :
       axes.set_title('Fecal live bacteria', fontsize= 20)
+
       #Put the legend on the graphic
       ABX = mpatches.Patch(color='#F35D5DFF', label='ABX')
       PLA = mpatches.Patch(color='#5182CC', label='Placebo')
       axes.legend(handles=[ABX, PLA], loc="lower right")
+
       #Name the axes
       axes.set_xlabel('Washout day', fontsize=15)
       axes.set_ylabel('log10 (live bacteria/wet g', fontsize=15)
@@ -166,12 +168,12 @@ for mouse_id in mouse_list :
         
         if data[2] == "fecal" and data[4] == mouse_id :
             
-            datax = float(data[7])
-            datay = math.log10(float(data[8]))
+            data_x = float(data[7])
+            data_y = math.log10(float(data[8]))
                 
             #add x and y
-            x.append(datax)
-            y.append(datay)
+            x.append(data_x)
+            y.append(data_y)
             #retrieve treatment
             treatment = data[5]
          
